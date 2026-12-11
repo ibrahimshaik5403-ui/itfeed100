@@ -390,6 +390,38 @@ ${sections}
 `;
 }
 
+// the published notifications.json: every saved notification, grouped by
+// category and indented so that it reads clearly in a browser
+function buildJson(config: Config, items: Notification[], updated: string) {
+  return JSON.stringify(
+    {
+      updated: formatIST(updated),
+      total: items.length,
+      categories: config.categories.map((c) => {
+        const inCategory = items.filter((n) => n.categories.includes(c.name));
+        return {
+          category: c.name,
+          count: inCategory.length,
+          feed: `feeds/${c.slug}.xml`,
+          notifications: inCategory.map((n) => ({
+            title: n.title,
+            date: formatIST(n.published),
+            source: n.source,
+            link: n.link,
+            summary: n.summary,
+            ...(n.categories.length > 1
+              ? { alsoIn: n.categories.filter((x) => x != c.name) }
+              : {}),
+            published: n.published,
+          })),
+        };
+      }),
+    },
+    null,
+    2,
+  ) + "\n";
+}
+
 function write(path: string, content: string) {
   const dir = path.replace(/[\\/][^\\/]*$/, "");
   if (dir != path) Deno.mkdirSync(dir, { recursive: true });
@@ -469,7 +501,7 @@ async function main() {
       ),
     );
   }
-  write(`${outDir}/notifications.json`, JSON.stringify({ updated, items }));
+  write(`${outDir}/notifications.json`, buildJson(config, items, updated));
   write(`${outDir}/index.html`, buildPage(config, items, updated));
   console.info(`Saved ${dataFile} and the feeds in ${outDir}/`);
 

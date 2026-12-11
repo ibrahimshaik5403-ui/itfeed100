@@ -53,7 +53,8 @@ it is not used.
   - `feed.xml`: one feed with the latest 100 notifications of every category,
     each title starting with its category, e.g. `[RBI] ...`
   - `feeds/<category>.xml`: the latest 200 of each category
-  - `notifications.json`: all saved notifications
+  - `notifications.json`: all saved notifications, grouped by category, with
+    each item's title, date (IST), source, link and summary
   - `index.html`: an overview page with a section for each category (latest 50
     each) and a menu to jump between them
 
