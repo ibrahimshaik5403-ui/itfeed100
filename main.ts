@@ -25,14 +25,13 @@ interface CategoryConfig {
 }
 
 interface Config {
+  // address of the published site, used as the RSS channel link
+  siteUrl?: string;
   categories: CategoryConfig[];
 }
 
-// most recent entries written to each atom feed (the JSON keeps everything)
-// feed.xml takes the latest ALL_FEED_PER_CATEGORY of every category, so a
-// busy category never pushes a quieter one out of the combined feed
-const ALL_FEED_PER_CATEGORY = 100;
-const CATEGORY_FEED_LIMIT = 200;
+// the feeds hold every saved notification; the overview page shows the
+// latest PAGE_PER_CATEGORY of each category
 const PAGE_PER_CATEGORY = 50;
 
 // ---------- stored data ----------
@@ -280,55 +279,44 @@ function merge(store: Store, fetched: Notification[]) {
 
 // ---------- output ----------
 
-function buildAtom(
-  id: string,
+// RSS 2.0 feed (read by feed readers and the Power Automate RSS connector);
+// the description is the plain text summary
+function buildRss(
   title: string,
-  subtitle: string,
+  description: string,
+  siteUrl: string,
   items: Notification[],
   updated: string,
-  // start every title with its categories, e.g. "[Income Tax] ..."
   prefixCategory = false,
 ) {
   const parts = [
     `<?xml version="1.0" encoding="UTF-8"?>\n`,
-    `<feed xmlns="http://www.w3.org/2005/Atom">\n`,
-    `  <id>${escapeXml(id)}</id>\n`,
+    `<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">\n`,
+    `<channel>\n`,
     `  <title>${escapeXml(title)}</title>\n`,
-    `  <subtitle>${escapeXml(subtitle)}</subtitle>\n`,
-    `  <updated>${updated}</updated>\n`,
-    `  <author><name>itrfeed</name></author>\n`,
-    `  <generator>itrfeed</generator>\n`,
+    `  <link>${escapeXml(siteUrl)}</link>\n`,
+    `  <description>${escapeXml(description)}</description>\n`,
+    `  <language>en-in</language>\n`,
+    `  <lastBuildDate>${new Date(updated).toUTCString()}</lastBuildDate>\n`,
+    `  <ttl>180</ttl>\n`,
   ];
   for (const n of items) {
-    const title = prefixCategory
+    const itemTitle = prefixCategory
       ? `[${n.categories.join(", ")}] ${n.title}`
       : n.title;
-    const body = [
-      n.summary ? `<p>${escapeXml(n.summary)}</p>` : "",
-      `<p>Category: ${escapeXml(n.categories.join(", "))}<br>`,
-      `Source: ${escapeXml(n.source)}<br>`,
-      `Published: ${formatIST(n.published)}</p>`,
-      `<p><a href="${escapeXml(n.link)}">Read the notification</a></p>`,
-    ].join("");
     parts.push(
-      `  <entry>\n`,
-      `    <id>${escapeXml(n.id)}</id>\n`,
-      `    <title>${escapeXml(title)}</title>\n`,
-      `    <link rel="alternate" href="${escapeXml(n.link)}"/>\n`,
-      `    <published>${n.published}</published>\n`,
-      `    <updated>${n.published}</updated>\n`,
-      `    <author><name>${escapeXml(n.source)}</name></author>\n`,
-      ...n.categories.map((c) =>
-        `    <category term="${escapeXml(c)}" label="${escapeXml(c)}"/>\n`
-      ),
-      `    <summary>${
-        escapeXml(truncate(n.summary || n.title, 300))
-      }</summary>\n`,
-      `    <content type="html">${escapeXml(body)}</content>\n`,
-      `  </entry>\n`,
+      `  <item>\n`,
+      `    <title>${escapeXml(itemTitle)}</title>\n`,
+      `    <link>${escapeXml(n.link)}</link>\n`,
+      `    <guid isPermaLink="false">${escapeXml(n.id)}</guid>\n`,
+      `    <pubDate>${new Date(n.published).toUTCString()}</pubDate>\n`,
+      `    <dc:creator>${escapeXml(n.source)}</dc:creator>\n`,
+      ...n.categories.map((c) => `    <category>${escapeXml(c)}</category>\n`),
+      `    <description>${escapeXml(n.summary || n.title)}</description>\n`,
+      `  </item>\n`,
     );
   }
-  parts.push(`</feed>\n`);
+  parts.push(`</channel>\n</rss>\n`);
   return parts.join("");
 }
 
@@ -469,19 +457,14 @@ async function main() {
     JSON.stringify({ updated, items } satisfies Store, null, 1) + "\n",
   );
 
-  const inAllFeed = new Set<string>();
-  for (const c of config.categories) {
-    items.filter((n) => n.categories.includes(c.name))
-      .slice(0, ALL_FEED_PER_CATEGORY)
-      .forEach((n) => inAllFeed.add(n.id));
-  }
+  const siteUrl = config.siteUrl ?? "https://github.com";
   write(
     `${outDir}/feed.xml`,
-    buildAtom(
-      "urn:itrfeed:all",
+    buildRss(
       "Regulatory Notifications (India)",
       `All categories: ${config.categories.map((c) => c.name).join(", ")}`,
-      items.filter((n) => inAllFeed.has(n.id)),
+      siteUrl,
+      items,
       updated,
       true,
     ),
@@ -489,18 +472,16 @@ async function main() {
   for (const c of config.categories) {
     write(
       `${outDir}/feeds/${c.slug}.xml`,
-      buildAtom(
-        `urn:itrfeed:${c.slug}`,
+      buildRss(
         `${c.name} Notifications`,
         `${c.name} notifications, India`,
-        items.filter((n) => n.categories.includes(c.name)).slice(
-          0,
-          CATEGORY_FEED_LIMIT,
-        ),
+        siteUrl,
+        items.filter((n) => n.categories.includes(c.name)),
         updated,
       ),
     );
   }
+
   write(`${outDir}/notifications.json`, buildJson(config, items, updated));
   write(`${outDir}/index.html`, buildPage(config, items, updated));
   console.info(`Saved ${dataFile} and the feeds in ${outDir}/`);

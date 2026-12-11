@@ -1,8 +1,8 @@
 # itrfeed
 
-Collects Indian regulatory notifications into clean atom feeds, which can then
-be used in various integrations (like feed readers, bots). Every notification
-ever seen is saved, with its category, title, source and link.
+Collects Indian regulatory notifications into clean RSS 2.0 feeds, which can
+then be used in various integrations (like feed readers, bots). Every
+notification ever seen is saved, with its category, title, source and link.
 
 Site and feeds (refreshed every 3 hours):
 
@@ -50,9 +50,9 @@ it is not used.
 - Removes `?redirect=...` tracking parameters and decodes entities such as
   `&#038;` in titles; dates without a time zone are taken as IST
 - Writes to the output folder:
-  - `feed.xml`: one feed with the latest 100 notifications of every category,
+  - `feed.xml`: one RSS feed with every saved notification from all categories,
     each title starting with its category, e.g. `[RBI] ...`
-  - `feeds/<category>.xml`: the latest 200 of each category
+  - `feeds/<category>.xml`: every saved notification of that category
   - `notifications.json`: all saved notifications, grouped by category, with
     each item's title, date (IST), source, link and summary
   - `index.html`: an overview page with a section for each category (latest 50
