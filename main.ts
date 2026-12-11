@@ -1,13 +1,15 @@
-// A script which converts the notifications from the Income Tax Department
-// (incometaxindia.gov.in) RSS feed into a clean atom feed
+// A script which converts an RSS feed of Indian income tax notifications
+// (by default the TaxGuru "Income Tax Notifications" feed) into a clean
+// atom feed
 // License: GPLv3
 
 import { Atom } from "@feed/feed";
 import { XMLParser } from "fast-xml-parser";
 
 const SOURCE_URL = Deno.env.get("ITR_SOURCE_URL") ??
-  "https://www.incometaxindia.gov.in/notification-rss-feed/-/asset_publisher/bxhj/rss";
-const SITE_URL = "https://www.incometaxindia.gov.in";
+  "https://taxguru.in/tag/income-tax-notifications/feed/";
+const SITE_URL = new URL(SOURCE_URL).origin;
+const SITE_HOST = new URL(SOURCE_URL).hostname.replace(/^www\./, "");
 
 let fileName = "feed.xml";
 
@@ -51,6 +53,21 @@ function escapeHtml(s: string) {
     .replaceAll('"', "&quot;");
 }
 
+// the XML parser leaves numeric character references (e.g. &#038; or
+// &#8211;, common in WordPress feeds) as is, so decode them for plain text
+function decodeEntities(s: string) {
+  return s.replace(/&#(x[0-9a-f]+|\d+);/gi, (m, code: string) => {
+    const n = code[0].toLowerCase() == "x"
+      ? parseInt(code.slice(1), 16)
+      : parseInt(code, 10);
+    try {
+      return String.fromCodePoint(n);
+    } catch {
+      return m;
+    }
+  });
+}
+
 function formatIST(d: Date) {
   return d.toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata",
@@ -85,7 +102,7 @@ async function fetchSource(retries = 3) {
 }
 
 async function fetchPayload() {
-  console.info("Fetching notifications from the Income Tax portal");
+  console.info(`Fetching notifications from ${SOURCE_URL}`);
   const xml = await fetchSource();
 
   const parser = new XMLParser({
@@ -107,24 +124,22 @@ async function fetchPayload() {
 
   console.info(`Generating feed from ${items.length} items ...`);
 
-  const lastUpdated = channel["dc:date"] ?? channel.pubDate;
+  const lastUpdated = channel["dc:date"] ?? channel.lastBuildDate ??
+    channel.pubDate;
+  const sourceTitle = decodeEntities(String(channel.title ?? SITE_HOST))
+    .trim();
   const atomFeed = new Atom({
     title: "Income Tax Notifications",
-    description: "Notifications from the Income Tax Department, India",
-    link: "https://www.incometaxindia.gov.in/notification",
-    authors: [
-      {
-        name: "Income Tax Department, India",
-        email: "test@example.org",
-      },
-    ],
+    description: `Income tax notifications, India (source: ${sourceTitle})`,
+    link: String(channel.link ?? SITE_URL).trim(),
+    authors: [{ name: sourceTitle }],
     updated: lastUpdated ? new Date(lastUpdated) : new Date(),
     id: SITE_URL,
   });
 
   const seen = new Set<string>();
   for (const item of items) {
-    const title = String(item.title ?? "").trim();
+    const title = decodeEntities(String(item.title ?? "")).trim();
     const rawGuid = typeof item.guid == "object"
       ? item.guid["#text"]
       : item.guid;
@@ -134,7 +149,7 @@ async function fetchPayload() {
     seen.add(id);
 
     const date = parseDate(item);
-    const creator = String(item["dc:creator"] ?? "").trim();
+    const creator = decodeEntities(String(item["dc:creator"] ?? "")).trim();
     const description = String(item.description ?? "").trim();
 
     // the source has empty descriptions, so build a small body
@@ -142,8 +157,8 @@ async function fetchPayload() {
       `<p>${escapeHtml(title)}</p>`,
       description ? `<div>${description}</div>` : "",
       `<p>Published: ${formatIST(date)}</p>`,
-      creator ? `<p>Uploaded by: ${escapeHtml(creator)}</p>` : "",
-      `<p><a href="${escapeHtml(link)}">View on incometaxindia.gov.in</a></p>`,
+      creator ? `<p>Posted by: ${escapeHtml(creator)}</p>` : "",
+      `<p><a href="${escapeHtml(link)}">View on ${SITE_HOST}</a></p>`,
     ].join("");
 
     atomFeed.addItem({
