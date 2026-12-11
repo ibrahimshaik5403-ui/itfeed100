@@ -11,7 +11,7 @@ The official
 currently refuses automated access (HTTP 403), so TaxGuru's public feed is used
 instead. Each item links to the article on taxguru.in.
 
-Feed URL (refreshed every 12 hours):
+Feed URL (refreshed every 3 hours):
 [https://ibrahimshaik5403-ui.github.io/itfeed100/feed.xml](https://ibrahimshaik5403-ui.github.io/itfeed100/feed.xml)
 
 ## What it does
