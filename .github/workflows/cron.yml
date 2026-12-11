@@ -6,9 +6,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # commit newly saved notifications to data/
   pages: write
   id-token: write
+
+# never run two refreshes at once, they would both commit data/
+concurrency:
+  group: refresh-feed
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -23,12 +28,25 @@ jobs:
         with:
           deno-version: v2.x
 
-      - name: Create feed
-        run: mkdir public && deno task run public/feed.xml
+      - name: Fetch notifications and create feeds
+        run: deno task run data/notifications.json public
+
+      - name: Save new notifications
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/notifications.json
+          if git diff --cached --quiet; then
+            echo "No new notifications"
+          else
+            git commit -m "Save new notifications"
+            git pull --rebase
+            git push
+          fi
 
       - name: Upload static files as artifact
         id: deployment
-        uses: actions/upload-pages-artifact@v3 # or specific "vX.X.X" version tag for this action
+        uses: actions/upload-pages-artifact@v3
         with:
           path: public/
 

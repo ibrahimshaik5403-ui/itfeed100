@@ -1,0 +1,111 @@
+{
+  "categories": [
+    {
+      "slug": "income-tax",
+      "name": "Income Tax",
+      "sources": [
+        {
+          "name": "TaxGuru",
+          "url": "https://taxguru.in/tag/income-tax-notifications/feed/",
+          "stripTitlePrefix": true
+        }
+      ]
+    },
+    {
+      "slug": "company-law",
+      "name": "Company Law",
+      "sources": [
+        {
+          "name": "TaxGuru",
+          "url": "https://taxguru.in/tag/company-law-notifications/feed/",
+          "stripTitlePrefix": true
+        }
+      ]
+    },
+    {
+      "slug": "excise",
+      "name": "Excise",
+      "sources": [
+        {
+          "name": "TaxGuru",
+          "url": "https://taxguru.in/tag/excise-duty-notifications/feed/",
+          "stripTitlePrefix": true
+        }
+      ]
+    },
+    {
+      "slug": "finance",
+      "name": "Finance",
+      "sources": [
+        {
+          "name": "TaxGuru",
+          "url": "https://taxguru.in/tag/ministry-of-finance/feed/",
+          "stripTitlePrefix": true
+        }
+      ]
+    },
+    {
+      "slug": "ca-cs-cma",
+      "name": "CA / CS / CMA",
+      "sources": [
+        {
+          "name": "TaxGuru",
+          "url": "https://taxguru.in/category/chartered-accountant/feed/",
+          "stripTitlePrefix": true
+        },
+        {
+          "name": "TaxGuru",
+          "url": "https://taxguru.in/tag/icai/feed/",
+          "stripTitlePrefix": true
+        },
+        {
+          "name": "TaxGuru",
+          "url": "https://taxguru.in/tag/icsi/feed/",
+          "stripTitlePrefix": true
+        }
+      ]
+    },
+    {
+      "slug": "dgft",
+      "name": "DGFT",
+      "sources": [
+        {
+          "name": "TaxGuru",
+          "url": "https://taxguru.in/tag/dgft-notifications/feed/",
+          "stripTitlePrefix": true
+        }
+      ]
+    },
+    {
+      "slug": "rbi",
+      "name": "RBI",
+      "sources": [
+        {
+          "name": "Reserve Bank of India",
+          "url": "https://www.rbi.org.in/notifications_rss.xml"
+        },
+        {
+          "name": "TaxGuru",
+          "url": "https://taxguru.in/tag/rbi-notifications/feed/",
+          "stripTitlePrefix": true
+        }
+      ]
+    },
+    {
+      "slug": "sebi",
+      "name": "SEBI",
+      "sources": [
+        {
+          "name": "SEBI",
+          "url": "https://www.sebi.gov.in/sebirss.xml",
+          "includeLinks": "^https://www\\.sebi\\.gov\\.in/legal/"
+        },
+        {
+          "name": "TaxGuru",
+          "url": "https://taxguru.in/tag/sebi-notifications/feed/",
+          "stripTitlePrefix": true
+        }
+      ]
+    }
+  ]
+}

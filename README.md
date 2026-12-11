@@ -1,29 +1,58 @@
 # itrfeed
 
-A simple tool which converts Indian income tax notifications into a clean atom
-feed which can then be used in various integrations (like feed readers, bots)
+Collects Indian regulatory notifications into clean atom feeds, which can then
+be used in various integrations (like feed readers, bots). Every notification
+ever seen is saved, with its category, title, source and link.
 
-Source feed (TaxGuru, "Income Tax Notifications"):
-[https://taxguru.in/tag/income-tax-notifications/feed/](https://taxguru.in/tag/income-tax-notifications/feed/)
+Site and feeds (refreshed every 3 hours):
 
-The official
-[Income Tax Department feed](https://wm.incometaxindia.gov.in/notification-rss-feed/-/asset_publisher/bxhj/rss)
-currently refuses automated access (HTTP 403), so TaxGuru's public feed is used
-instead. Each item links to the article on taxguru.in.
+- Overview page:
+  [https://ibrahimshaik5403-ui.github.io/itfeed100/](https://ibrahimshaik5403-ui.github.io/itfeed100/)
+- All categories:
+  [https://ibrahimshaik5403-ui.github.io/itfeed100/feed.xml](https://ibrahimshaik5403-ui.github.io/itfeed100/feed.xml)
+- One feed per category:
+  `https://ibrahimshaik5403-ui.github.io/itfeed100/feeds/<category>.xml`
+- All saved notifications as JSON:
+  [https://ibrahimshaik5403-ui.github.io/itfeed100/notifications.json](https://ibrahimshaik5403-ui.github.io/itfeed100/notifications.json)
 
-Feed URL (refreshed every 3 hours):
-[https://ibrahimshaik5403-ui.github.io/itfeed100/feed.xml](https://ibrahimshaik5403-ui.github.io/itfeed100/feed.xml)
+## Categories and sources
+
+| Category      | Feed file               | Sources                                                             |
+| ------------- | ----------------------- | ------------------------------------------------------------------- |
+| Income Tax    | `feeds/income-tax.xml`  | TaxGuru "Income Tax Notifications"                                  |
+| Company Law   | `feeds/company-law.xml` | TaxGuru "Company Law Notifications"                                 |
+| Excise        | `feeds/excise.xml`      | TaxGuru "Excise Duty Notifications"                                 |
+| Finance       | `feeds/finance.xml`     | TaxGuru "Ministry of Finance"                                       |
+| CA / CS / CMA | `feeds/ca-cs-cma.xml`   | TaxGuru "CA, CS, CMA" category, "ICAI" and "ICSI" tags              |
+| DGFT          | `feeds/dgft.xml`        | TaxGuru "DGFT Notifications"                                        |
+| RBI           | `feeds/rbi.xml`         | RBI official notifications feed, TaxGuru "RBI Notifications"        |
+| SEBI          | `feeds/sebi.xml`        | SEBI official feed (legal items only), TaxGuru "SEBI Notifications" |
+
+The sources are listed in [sources.json](sources.json): add, remove or change a
+feed there, no code change is needed. Each source can set
+`"stripTitlePrefix": true` to remove a `Category |` prefix from titles, and
+`"includeLinks"` (a regular expression) to keep only matching links.
+
+The official Income Tax Department feed refuses automated access (HTTP 403), so
+it is not used.
 
 ## What it does
 
-- Fetches the source RSS feed (with 3 retries)
-- Removes any `?redirect=...` tracking parameter from links so that every
-  notification keeps a stable link and id between refreshes
-- Decodes character references such as `&#038;` in titles
-- Sorts the notifications newest first
-- Builds a description for each item with the title, the source summary, the
-  published date and time in IST, the author name and a link to the article
-- Saves the result as an atom feed
+- Fetches every source feed (with 3 retries each); a source that fails is
+  skipped for that run and its saved notifications are kept
+- Saves every new notification to `data/notifications.json` with its id, title,
+  link, categories, source, published date, the date it was first seen and a
+  short summary; the scheduled workflow commits this file, so nothing is ever
+  lost
+- A notification found in more than one category is saved once with all its
+  categories
+- Removes `?redirect=...` tracking parameters and decodes entities such as
+  `&#038;` in titles; dates without a time zone are taken as IST
+- Writes to the output folder:
+  - `feed.xml`: the latest 500 notifications from all categories
+  - `feeds/<category>.xml`: the latest 200 of each category
+  - `notifications.json`: all saved notifications
+  - `index.html`: an overview page with the latest 300 notifications
 
 # Installation
 
@@ -33,27 +62,11 @@ Feed URL (refreshed every 3 hours):
 
 ## Usage
 
-To run the script:
-
 ```
-deno task run
+deno task run [data file] [output folder]
 ```
 
-This will generate the `feed.xml` in the same directory which can be copied to
-any location of choice.
-
-The script optionally accepts custom path to the feed file as first argument
-
-```
-deno task run /path/to/feed.xml
-```
-
-The source feed URL can be overridden with the `ITR_SOURCE_URL` environment
-variable (useful for testing or to switch to another source)
-
-```
-ITR_SOURCE_URL=https://example.org/rss deno task run
-```
+The defaults are `data/notifications.json` and `public`.
 
 To compile as binary:
 

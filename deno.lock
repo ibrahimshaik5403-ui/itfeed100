@@ -1,13 +1,7 @@
 {
   "version": "5",
   "specifiers": {
-    "jsr:@feed/feed@^1.3.0": "1.3.0",
     "npm:fast-xml-parser@5": "5.12.1"
-  },
-  "jsr": {
-    "@feed/feed@1.3.0": {
-      "integrity": "cc9b02b4050423532d333c13a37e7d4784b5132697e2cde2d1769e59da2f519c"
-    }
   },
   "npm": {
     "@nodable/entities@3.1.0": {
@@ -53,7 +47,6 @@
   },
   "workspace": {
     "dependencies": [
-      "jsr:@feed/feed@^1.3.0",
       "npm:fast-xml-parser@5"
     ]
   }
