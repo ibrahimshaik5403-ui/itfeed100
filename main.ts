@@ -29,9 +29,11 @@ interface Config {
 }
 
 // most recent entries written to each atom feed (the JSON keeps everything)
-const FEED_LIMIT = 500;
+// feed.xml takes the latest ALL_FEED_PER_CATEGORY of every category, so a
+// busy category never pushes a quieter one out of the combined feed
+const ALL_FEED_PER_CATEGORY = 100;
 const CATEGORY_FEED_LIMIT = 200;
-const PAGE_LIMIT = 300;
+const PAGE_PER_CATEGORY = 50;
 
 // ---------- stored data ----------
 
@@ -284,6 +286,8 @@ function buildAtom(
   subtitle: string,
   items: Notification[],
   updated: string,
+  // start every title with its categories, e.g. "[Income Tax] ..."
+  prefixCategory = false,
 ) {
   const parts = [
     `<?xml version="1.0" encoding="UTF-8"?>\n`,
@@ -296,6 +300,9 @@ function buildAtom(
     `  <generator>itrfeed</generator>\n`,
   ];
   for (const n of items) {
+    const title = prefixCategory
+      ? `[${n.categories.join(", ")}] ${n.title}`
+      : n.title;
     const body = [
       n.summary ? `<p>${escapeXml(n.summary)}</p>` : "",
       `<p>Category: ${escapeXml(n.categories.join(", "))}<br>`,
@@ -306,7 +313,7 @@ function buildAtom(
     parts.push(
       `  <entry>\n`,
       `    <id>${escapeXml(n.id)}</id>\n`,
-      `    <title>${escapeXml(n.title)}</title>\n`,
+      `    <title>${escapeXml(title)}</title>\n`,
       `    <link rel="alternate" href="${escapeXml(n.link)}"/>\n`,
       `    <published>${n.published}</published>\n`,
       `    <updated>${n.published}</updated>\n`,
@@ -326,20 +333,29 @@ function buildAtom(
 }
 
 function buildPage(config: Config, items: Notification[], updated: string) {
-  const feedLinks = [
-    `<li><a href="feed.xml">All categories</a></li>`,
-    ...config.categories.map((c) =>
-      `<li><a href="feeds/${escapeXml(c.slug)}.xml">${escapeXml(c.name)}</a> ` +
-      `(${items.filter((n) => n.categories.includes(c.name)).length})</li>`
-    ),
-    `<li><a href="notifications.json">All saved notifications (JSON)</a></li>`,
-  ].join("\n");
-  const rows = items.slice(0, PAGE_LIMIT).map((n) =>
-    `<tr><td>${escapeXml(formatIST(n.published))}</td>` +
-    `<td>${escapeXml(n.categories.join(", "))}</td>` +
-    `<td><a href="${escapeXml(n.link)}">${escapeXml(n.title)}</a></td>` +
-    `<td>${escapeXml(n.source)}</td></tr>`
-  ).join("\n");
+  const nav = config.categories.map((c) =>
+    `<a href="#${escapeXml(c.slug)}">${escapeXml(c.name)}</a>`
+  ).join(" · ");
+  const sections = config.categories.map((c) => {
+    const inCategory = items.filter((n) => n.categories.includes(c.name));
+    const rows = inCategory.slice(0, PAGE_PER_CATEGORY).map((n) =>
+      `<tr><td>${escapeXml(formatIST(n.published))}</td>` +
+      `<td><a href="${escapeXml(n.link)}">${escapeXml(n.title)}</a></td>` +
+      `<td>${escapeXml(n.source)}</td></tr>`
+    ).join("\n");
+    return `<section id="${escapeXml(c.slug)}">
+<h2>${escapeXml(c.name)} <small>${inCategory.length} saved ·
+<a href="feeds/${
+      escapeXml(c.slug)
+    }.xml">feed</a> · <a href="#top">top</a></small></h2>
+<table>
+<thead><tr><th>Published</th><th>Title</th><th>Source</th></tr></thead>
+<tbody>
+${rows || `<tr><td colspan="3">No notifications yet</td></tr>`}
+</tbody>
+</table>
+</section>`;
+  }).join("\n");
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -352,26 +368,23 @@ body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 70rem
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
 th { background: #f4f4f4; }
-td:first-child { white-space: nowrap; }
+td:first-child { white-space: nowrap; width: 11rem; }
+td:last-child { width: 9rem; }
 a { color: #0b57d0; }
+nav { position: sticky; top: 0; background: #fff; padding: .6rem 0; border-bottom: 1px solid #ddd; }
+section { margin-top: 2rem; scroll-margin-top: 3rem; }
+h2 small { font-size: .8rem; font-weight: normal; color: #555; }
 </style>
 </head>
-<body>
+<body id="top">
 <h1>Regulatory notifications</h1>
 <p>${items.length} notifications saved. Last updated ${
     escapeXml(formatIST(updated))
-  }.</p>
-<h2>Feeds</h2>
-<ul>
-${feedLinks}
-</ul>
-<h2>Latest ${Math.min(PAGE_LIMIT, items.length)}</h2>
-<table>
-<thead><tr><th>Published</th><th>Category</th><th>Title</th><th>Source</th></tr></thead>
-<tbody>
-${rows}
-</tbody>
-</table>
+  }. Subscribe to everything in one feed:
+<a href="feed.xml">feed.xml</a> (each title starts with its category) ·
+<a href="notifications.json">all saved notifications (JSON)</a></p>
+<nav>${nav}</nav>
+${sections}
 </body>
 </html>
 `;
@@ -424,14 +437,21 @@ async function main() {
     JSON.stringify({ updated, items } satisfies Store, null, 1) + "\n",
   );
 
+  const inAllFeed = new Set<string>();
+  for (const c of config.categories) {
+    items.filter((n) => n.categories.includes(c.name))
+      .slice(0, ALL_FEED_PER_CATEGORY)
+      .forEach((n) => inAllFeed.add(n.id));
+  }
   write(
     `${outDir}/feed.xml`,
     buildAtom(
       "urn:itrfeed:all",
       "Regulatory Notifications (India)",
-      "Income tax, company law, excise, finance, CA/CS/CMA, DGFT, RBI and SEBI notifications",
-      items.slice(0, FEED_LIMIT),
+      `All categories: ${config.categories.map((c) => c.name).join(", ")}`,
+      items.filter((n) => inAllFeed.has(n.id)),
       updated,
+      true,
     ),
   );
   for (const c of config.categories) {

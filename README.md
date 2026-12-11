@@ -8,7 +8,8 @@ Site and feeds (refreshed every 3 hours):
 
 - Overview page:
   [https://ibrahimshaik5403-ui.github.io/itfeed100/](https://ibrahimshaik5403-ui.github.io/itfeed100/)
-- All categories:
+- All categories in one feed (each title starts with its category, e.g.
+  `[Income Tax] ...`):
   [https://ibrahimshaik5403-ui.github.io/itfeed100/feed.xml](https://ibrahimshaik5403-ui.github.io/itfeed100/feed.xml)
 - One feed per category:
   `https://ibrahimshaik5403-ui.github.io/itfeed100/feeds/<category>.xml`
@@ -49,10 +50,12 @@ it is not used.
 - Removes `?redirect=...` tracking parameters and decodes entities such as
   `&#038;` in titles; dates without a time zone are taken as IST
 - Writes to the output folder:
-  - `feed.xml`: the latest 500 notifications from all categories
+  - `feed.xml`: one feed with the latest 100 notifications of every category,
+    each title starting with its category, e.g. `[RBI] ...`
   - `feeds/<category>.xml`: the latest 200 of each category
   - `notifications.json`: all saved notifications
-  - `index.html`: an overview page with the latest 300 notifications
+  - `index.html`: an overview page with a section for each category (latest 50
+    each) and a menu to jump between them
 
 # Installation
 
