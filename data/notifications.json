@@ -1,6 +1,66 @@
 {
- "updated": "2026-12-12T01:57:12.034Z",
+ "updated": "2026-12-12T17:27:33.462Z",
  "items": [
+  {
+   "id": "https://taxguru.in/?p=1112109",
+   "title": "CBIC Requires Plant Quarantine Clearance for Cut Flower Imports at Three Ports",
+   "link": "https://taxguru.in/custom-duty/cbic-requires-plant-quarantine-clearance-cut-flower-imports-ports.html",
+   "categories": [
+    "Finance"
+   ],
+   "source": "TaxGuru",
+   "published": "2026-12-12T08:02:20.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "Cut flowers and flower buds under HS 0603 may enter only through Chennai Airport, Amritsar Airport or Kandla Seaport, subject to plant quarantine clearance."
+  },
+  {
+   "id": "https://taxguru.in/?p=1112101",
+   "title": "CBIC Makes IUPAC Names and CAS Numbers Mandatory for 47 Dual-Use Chemicals",
+   "link": "https://taxguru.in/custom-duty/cbic-iupac-names-cas-numbers-mandatory-47-dual-chemicals.html",
+   "categories": [
+    "Finance"
+   ],
+   "source": "TaxGuru",
+   "published": "2026-12-12T08:01:46.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "From 10 January 2027, importers and exporters must declare both identifiers for 47 listed chemicals. Customs will no longer accept a self-undertaking."
+  },
+  {
+   "id": "https://taxguru.in/?p=1112118",
+   "title": "CBIC Lists Authorised Officers at Five More Food Import Entry Points",
+   "link": "https://taxguru.in/custom-duty/cbic-lists-authorised-officers-food-import-entry-points.html",
+   "categories": [
+    "Finance"
+   ],
+   "source": "TaxGuru",
+   "published": "2026-12-12T08:01:33.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "CBIC Instruction No. 28/2026-Customs lists the officers and port codes for food imports at Navi Mumbai, Vizhinjam, Dalpatpur, Sanganer and Pulichapallam."
+  },
+  {
+   "id": "https://taxguru.in/?p=1112099",
+   "title": "Let Export Order Date Determines RoDTEP and RoSCTL Eligibility and Rates: CBIC",
+   "link": "https://taxguru.in/custom-duty/export-order-date-determines-rodtep-rosctl-eligibility-rates-cbic.html",
+   "categories": [
+    "Finance"
+   ],
+   "source": "TaxGuru",
+   "published": "2026-12-12T08:01:24.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "CBIC Circular No. 55/2026-Customs clarifies which rates apply when RoDTEP or RoSCTL rules change after a shipping bill is filed but before export clearance."
+  },
+  {
+   "id": "https://taxguru.in/?p=1112055",
+   "title": "India Continues Anti-Dumping Duty on Aluminium Foil from Four Countries for Five Years",
+   "link": "https://taxguru.in/custom-duty/india-continues-anti-dumping-duty-aluminium-foil-countries-years.html",
+   "categories": [
+    "Finance"
+   ],
+   "source": "TaxGuru",
+   "published": "2026-12-12T08:00:01.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "Notification No. 34/2026-Customs (ADD) sets aluminium foil duties at USD 93.53–976.99 per MT and requires an invoice declaration for individual rates."
+  },
   {
    "id": "https://taxguru.in/?p=1111755",
    "title": "Closure of GST Investigation Does Not Automatically Entitle Taxpayer to Refund: Rajasthan HC",
@@ -3014,6 +3074,54 @@
    "summary": "Practical guide to Ind AS 115 paragraphs 18–21 covering approved changes, distinct goods, standalone selling prices, prospective treatment, cumulative catch-up and mixed modifications."
   },
   {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13756&Mode=0",
+   "title": "Reserve Bank of India (All India Financial Institutions - Securitisation Transactions) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13756&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-11-23T11:30:00.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "RBI/2026-27/307 DOR.STR.REC.259/21-04-177/2026-27 November 23, 2026 Reserve Bank of India (All India Financial Institutions - Securitisation Transactions) Amendment Directions, 2026 Please refer to Reserve Bank of India (All India Financial Institutions - Securitisation Transactions) Directions, 2025 . 2. On a review, and in exercise of the powers conferred by the Section 45L of the Reserve Bank of India Act, 1934, the Reserve Bank being satisfied that it is necessary and expedient in the publi…"
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13755&Mode=0",
+   "title": "Reserve Bank of India (Non-Banking Financial Companies - Securitisation Transactions) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13755&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-11-23T11:30:00.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "RBI/2026-27/306 DOR.STR.REC.258/21-04-177/2026-27 November 23, 2026 Reserve Bank of India (Non-Banking Financial Companies - Securitisation Transactions) Amendment Directions, 2026 Please refer to Reserve Bank of India (Non-Banking Financial Companies - Securitisation Transactions) Directions, 2025 . 2. On a review, and in exercise of the powers conferred by the Sections 45JA, 45K, 45L, 45M and 45MA of the Reserve Bank of India Act, 1934 (Act 2 of 1934), Sections 30A, 32 and 33 of the National…"
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13754&Mode=0",
+   "title": "Reserve Bank of India (Small Finance Banks - Securitisation Transactions) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13754&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-11-23T11:30:00.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "RBI/2026-27/305 DOR.STR.REC.257/21-04-177/2026-27 November 23, 2026 Reserve Bank of India (Small Finance Banks - Securitisation Transactions) Amendment Directions, 2026 Please refer to Reserve Bank of India (Small Finance Banks - Securitisation Transactions) Directions, 2025 . 2. On a review, and in exercise of the powers conferred by the section 21 and 35A of the Banking Regulation Act, 1949, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, h…"
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13753&Mode=0",
+   "title": "Reserve Bank of India (Commercial Banks - Securitisation Transactions) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13753&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-11-23T11:30:00.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "RBI/2026-27/304 DOR.STR.REC.256/21-04-177/2026-27 November 23, 2026 Reserve Bank of India (Commercial Banks - Securitisation Transactions) Amendment Directions, 2026 Please refer to Reserve Bank of India (Commercial Banks - Securitisation Transactions) Directions, 2025 . 2. On a review, and in exercise of the powers conferred by the section 21 and 35A of the Banking Regulation Act, 1949, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby…"
+  },
+  {
    "id": "https://taxguru.in/?p=1104941",
    "title": "SEBI Warns Investors Against Fake Trading Accounts and WhatsApp Investment Frauds",
    "link": "https://taxguru.in/sebi/sebi-warns-investors-against-fake-trading-accounts-whatsapp-investment-frauds.html",
@@ -3806,6 +3914,18 @@
    "summary": "Net direct tax collections rose 11.76% to ₹14,41,978.91 crore by 10 November 2026. Gross collections rose 14.02% and refunds rose 25.91%."
   },
   {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13752&Mode=0",
+   "title": "Reserve Bank of India (Domestic Money Transfer) Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13752&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-11-11T11:30:00.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "RBI/DPSS/2026-27/476 CO.DPSS.POLC.No.S843/02-27-019/2026-2027 November 11, 2026 All Scheduled Commercial Banks, including Regional Rural Banks / Urban Co-operative Banks / State Co-operative Banks / District Central Co-operative Banks / Authorised Payment System Operators and Participants (Banks and Non-banks) Madam / Dear Sir, Reserve Bank of India (Domestic Money Transfer) Directions, 2026 With a view to harmonising and consolidating the extant instructions relating to Domestic Money Transfer…"
+  },
+  {
    "id": "https://taxguru.in/?p=1100847",
    "title": "SEBI Revises FATCA and CRS Reporting for Intermediaries Under Income-tax Rules, 2026",
    "link": "https://taxguru.in/sebi/sebi-revises-fatca-crs-reporting-intermediaries-income-tax-rules-2026.html",
@@ -4058,6 +4178,18 @@
    "summary": "SEBI permits scheme-level net settlement of funds for mutual fund cash market trades from 1 April 2027, with gross securities settlement retained."
   },
   {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13751&Mode=0",
+   "title": "Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13751&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-11-05T12:50:00.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "RBI/DPSS/2026-27/475 CO.DPSS.CSD.No.S825/01-01-078/2026-2027 November 05, 2026 The Chairman / Managing Director / Chief Executive Officer Authorised Non-bank Payment System Operators Madam / Dear Sir, Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators The safety and security of payment systems is a key objective of the Reserve Bank of India (RBI). To ensure that the authorised non-bank Payment System Operators (PSOs) are resilient t…"
+  },
+  {
    "id": "https://taxguru.in/?p=1099008",
    "title": "Ind AS 7 Supplier Finance Disclosures for FY 2026-27: Reverse Factoring Control Guide",
    "link": "https://taxguru.in/chartered-accountant/ind-7-supplier-finance-disclosures-fy-2026-27-reverse-factoring-control-guide.html",
@@ -4164,6 +4296,18 @@
    "published": "2026-11-03T13:57:42.000Z",
    "firstSeen": "2026-12-11T06:23:08.644Z",
    "summary": "DGFT Public Notice 38/2026-27 amends HBP 2023 to require regular online status updates on quality complaints and trade disputes until disposal."
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13750&Mode=0",
+   "title": "Foreign Exchange Management (Export and Import of Goods and Services) (Second Amendment) Regulations, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13750&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-11-03T09:55:00.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "RESERVE BANK OF INDIA FOREIGN EXCHANGE DEPARTMENT CENTRAL OFFICE Mumbai 400 001 Notification No. FEMA 23(R)/(2)/2026-RB November 02, 2026 Foreign Exchange Management (Export and Import of Goods and Services) (Second Amendment) Regulations, 2026 In exercise of the powers conferred by Section 7, Section 8, sub-section (6) of Section 10 and sub-section (2) of Section 47 of the Foreign Exchange Management Act, 1999 (42 of 1999), the Reserve Bank of India makes the following amendments to the Foreig…"
   },
   {
    "id": "https://taxguru.in/?p=1099101",
@@ -4370,6 +4514,18 @@
    "summary": "ICAI supports cooperative sector reforms through MSCARO 2026, audit guidance and nationwide capacity-building programmes for societies and departmental auditors."
   },
   {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13749&Mode=0",
+   "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1988 (2011) Taliban Sanctions List: Amendment of 05 Entries",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13749&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-10-30T09:45:00.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "RBI/2026-27/303 DoR.AML.REC.255/14.06.001/2026-27 October 30, 2026 The Chairpersons/ CEOs of the Commercial Banks, Small Finance Banks, Payment Banks, Urban Co-operative Banks, Rural Co-operative Banks, Regional Rural Banks, Local Area Banks, Non-Banking Financial Companies, Asset Reconstruction Companies, All India Financial Institutions Madam/Dear Sir Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1988 (2011) Taliban Sanctions List: Amendment of 05 Entries Please refer to Chap…"
+  },
+  {
    "id": "https://taxguru.in/?p=1096895",
    "title": "CBDT Prescribes Merger Conditions for Registered Non-Profit Organisations",
    "link": "https://taxguru.in/income-tax/income-tax-eighth-amendment-rules-2026-cbdt-prescribes-merger-conditions-registered-non-profit-organisations.html",
@@ -4524,6 +4680,30 @@
    "published": "2026-10-27T14:27:32.000Z",
    "firstSeen": "2026-12-11T06:23:08.644Z",
    "summary": "MCA allows CRA-4 filing for FY 2025–26 up to 31 December 2026 without additional fees under General Circular No. 06/2026."
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13748&Mode=0",
+   "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Amendment of 03 Entries",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13748&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-10-27T12:00:00.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "RBI/2026-27/302 DoR.AML.REC.254/14.06.001/2026-27 October 27, 2026 The Chairpersons/ CEOs of the Commercial Banks, Small Finance Banks, Payment Banks, Urban Co-operative Banks, Rural Co-operative Banks, Regional Rural Banks, Local Area Banks, Non-Banking Financial Companies, Asset Reconstruction Companies, All India Financial Institutions Madam/Dear Sir Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Amendment of 03 Entries Plea…"
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13747&Mode=0",
+   "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Removal of 03 Entries",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13747&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-10-27T11:55:00.000Z",
+   "firstSeen": "2026-12-12T17:27:33.462Z",
+   "summary": "RBI/2026-27/301 DoR.AML.REC.253/14.06.001/2026-27 October 27, 2026 The Chairpersons/ CEOs of the Commercial Banks, Small Finance Banks, Payment Banks, Urban Co-operative Banks, Rural Co-operative Banks, Regional Rural Banks, Local Area Banks, Non-Banking Financial Companies, Asset Reconstruction Companies, All India Financial Institutions Madam/Dear Sir Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Removal of 03 Entries Please…"
   },
   {
    "id": "https://taxguru.in/?p=1099622",
