@@ -1,6 +1,126 @@
 {
- "updated": "2026-12-14T18:02:45.233Z",
+ "updated": "2026-12-15T15:09:18.393Z",
  "items": [
+  {
+   "id": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-periodic-reporting-format-for-credit-rating-agencies_106293.html",
+   "title": "Review of Periodic Reporting format for Credit Rating Agencies",
+   "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-periodic-reporting-format-for-credit-rating-agencies_106293.html",
+   "categories": [
+    "SEBI"
+   ],
+   "source": "SEBI",
+   "published": "2026-12-15T15:09:18.393Z",
+   "firstSeen": "2026-12-15T15:09:18.393Z",
+   "summary": "Review of Periodic Reporting format for Credit Rating Agencies"
+  },
+  {
+   "id": "https://www.sebi.gov.in/legal/circulars/dec-2026/rationalisation-and-harmonisation-of-disclosures-relating-to-executive-remuneration-by-amcs_106292.html",
+   "title": "Rationalisation and harmonisation of disclosures relating to executive remuneration by AMCs",
+   "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/rationalisation-and-harmonisation-of-disclosures-relating-to-executive-remuneration-by-amcs_106292.html",
+   "categories": [
+    "SEBI"
+   ],
+   "source": "SEBI",
+   "published": "2026-12-15T15:09:18.393Z",
+   "firstSeen": "2026-12-15T15:09:18.393Z",
+   "summary": "Rationalisation and harmonisation of disclosures relating to executive remuneration by AMCs"
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13793&Mode=0",
+   "title": "Reserve Bank of India (Rural Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13793&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-12-15T13:50:00.000Z",
+   "firstSeen": "2026-12-15T15:09:18.393Z",
+   "summary": ""
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13792&Mode=0",
+   "title": "Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13792&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-12-15T13:50:00.000Z",
+   "firstSeen": "2026-12-15T15:09:18.393Z",
+   "summary": ""
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13791&Mode=0",
+   "title": "Reserve Bank of India (Regional Rural Banks - Branch Authorisation) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13791&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-12-15T13:50:00.000Z",
+   "firstSeen": "2026-12-15T15:09:18.393Z",
+   "summary": ""
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13790&Mode=0",
+   "title": "Reserve Bank of India (Local Area Banks - Branch Authorisation) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13790&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-12-15T13:50:00.000Z",
+   "firstSeen": "2026-12-15T15:09:18.393Z",
+   "summary": ""
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13789&Mode=0",
+   "title": "Reserve Bank of India (Payments Banks - Branch Authorisation) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13789&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-12-15T13:50:00.000Z",
+   "firstSeen": "2026-12-15T15:09:18.393Z",
+   "summary": ""
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13788&Mode=0",
+   "title": "Reserve Bank of India (Small Finance Banks - Branch Authorisation) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13788&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-12-15T13:50:00.000Z",
+   "firstSeen": "2026-12-15T15:09:18.393Z",
+   "summary": ""
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13787&Mode=0",
+   "title": "Reserve Bank of India (Commercial Banks - Branch Authorisation) Amendment Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13787&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-12-15T13:50:00.000Z",
+   "firstSeen": "2026-12-15T15:09:18.393Z",
+   "summary": ""
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13786&Mode=0",
+   "title": "Swap Facility for FCNR (B) Deposits",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13786&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-12-15T11:35:00.000Z",
+   "firstSeen": "2026-12-15T15:09:18.393Z",
+   "summary": "RBI/2026-27/331 FMOD.MAOG.No.S292/01.06.016/2026-27 December 15, 2026 All Authorised Dealer Category-I Banks Madam / Sir, Swap Facility for FCNR (B) Deposits Please refer to the Reserve Bank notification FMOD.MAOG.NO.S-56/01.06016/2026-27 dated June 8, 2026 on the captioned subject. 2. With reference to paragraph 3(j) of the aforesaid notification, it is clarified that in the event of the death of the depositor before completion of the one-year lock-in period, the bank may settle the claim in r…"
+  },
   {
    "id": "https://taxguru.in/?p=1112649",
    "title": "RBI Issues Eight Draft Directions to Strengthen Grievance Redress Mechanism for Banks and NBFCs",
