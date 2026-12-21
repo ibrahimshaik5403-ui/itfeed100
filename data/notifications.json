@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-19T14:45:50.851Z",
+ "updated": "2026-12-21T13:36:58.144Z",
  "items": [
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13794&Mode=0",
+   "title": "Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13794&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-12-21T12:10:00.000Z",
+   "firstSeen": "2026-12-21T13:36:58.144Z",
+   "summary": ""
+  },
   {
    "id": "https://taxguru.in/?p=1114847",
    "title": "RBI Entity Master Error: How to Correct Foreign Shareholding Details",
