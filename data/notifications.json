@@ -1,6 +1,42 @@
 {
- "updated": "2026-12-24T09:32:23.076Z",
+ "updated": "2026-12-24T17:57:39.824Z",
  "items": [
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13808&Mode=0",
+   "title": "Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13808&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-12-24T11:20:00.000Z",
+   "firstSeen": "2026-12-24T17:57:39.824Z",
+   "summary": "RBI/DPSS/2026-27/485 CO.DPSS.POLC.No.S993/02-10-007/2026-2027 December 24, 2026 Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026 Table of Contents Chapter I - Preliminary 1. Short Title and Commencement 2. Applicability 3. Definitions Chapter – II – Payment System - General 4. Streamlining QR Code infrastructure 5. Framework for Geo-tagging of Payment System Touch Points 6. Framework for Facilitating Small Value Digital Payments in Offline Mode 7. Facilitating accessibil…"
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13807&Mode=0",
+   "title": "Reserve Bank of India (Digital Payments – Customer Protection) Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13807&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-12-24T11:20:00.000Z",
+   "firstSeen": "2026-12-24T17:57:39.824Z",
+   "summary": "RBI/DPSS/2026-27/484 CO.DPSS.POLC.No.S992/02-10-006/2026-27 December 24, 2026 Reserve Bank of India (Digital Payments – Customer Protection) Directions, 2026 Table of Contents Chapter I - Preliminary 1. Short Title and Commencement 2. Applicability 3. Definitions Chapter II –Dispute Resolution and Customer Compensation 4. Harmonisation of Turn Around Time (TAT) and customer compensation for failed transactions using authorised Payment Systems 5. Online Dispute Resolution (ODR) System for Digita…"
+  },
+  {
+   "id": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13806&Mode=0",
+   "title": "Reserve Bank of India (Payment Systems – Operational Governance) Directions, 2026",
+   "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13806&Mode=0",
+   "categories": [
+    "RBI"
+   ],
+   "source": "Reserve Bank of India",
+   "published": "2026-12-24T11:20:00.000Z",
+   "firstSeen": "2026-12-24T17:57:39.824Z",
+   "summary": ""
+  },
   {
    "id": "https://taxguru.in/?p=1115276",
    "title": "CESTAT Quashes Rs.98.62 Crore Service Tax Demand on Ocean Freight: CESTAT Mumbai",
